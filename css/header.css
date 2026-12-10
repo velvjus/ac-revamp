@@ -67,10 +67,10 @@
 }
 
 /* SCROLL EFFECT: Inward-Closing Motion
-   Smoothly contracts from 1260px down to 945px, gliding Left and Right islands inward
+   Smoothly contracts from 1260px down to 776px, gliding Left and Right islands inward
    so all 3 islands align center with exact, balanced 12px gaps and zero overflow */
 .island-header-wrapper.scrolled .island-header-inner {
-  max-width: 945px;
+  max-width: 776px;
 }
 
 /* Island Column Wrappers */
