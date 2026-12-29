@@ -412,6 +412,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
+  // Footer film: fetched when the footer is near, paused when it is out of view, left as a photo for reduced motion or data saving
+  const film = document.querySelector('.foot-film video');
+  const saving = navigator.connection && navigator.connection.saveData;
+  if (film && 'IntersectionObserver' in window && !saving && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    film.addEventListener('playing', () => film.classList.add('on'), { once: true });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return film.pause();
+      if (!film.src) film.src = film.dataset.src;
+      film.play().catch(() => {});
+    }, { rootMargin: '300px 0px' }).observe(film.closest('.foot-scene'));
+  }
+
   // Menu items whose page is not designed yet say so when chosen
   document.querySelectorAll('[data-soon]').forEach(item => {
     const text = item.querySelector('span'), before = text.textContent;

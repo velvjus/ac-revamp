@@ -292,7 +292,7 @@
           <div><div style="height: 110px; border-radius: 16px; background: #1b1b19;"></div><p style="margin-top: 0.6rem;">Ink #1b1b19</p></div>
           <div><div style="height: 110px; border-radius: 16px; background: #e10021;"></div><p style="margin-top: 0.6rem;">Red #e10021, logo and main button only</p></div>
         </div>
-        <p style="color: var(--text-secondary); max-width: 70ch;">Headings are Creato Display Medium, left-aligned, in sentence case. Photos have 16px corners with no border or shadow. Buttons are ink, except "Plan Your Visit". Subpages open on stone with a two-line heading and large photos, then alternate white and stone, and finish with one dark panel and a single line of previous and next links. Panels, photos and the footer share one width (1328px). Menu panels are a short list with a photo that follows the link. The footer card sits on near-black (#0e0e0d). Faint, rounded lines of one thickness at the left edge show the sections of a page; the current one grows longer and turns dark grey. They are hidden in the hero and the footer. Homepage hero links turn into a line icon that draws itself on hover.</p>
+        <p style="color: var(--text-secondary); max-width: 70ch;">Headings are Creato Display Medium, left-aligned, in sentence case. Photos have 16px corners with no border or shadow. Buttons are ink, except "Plan Your Visit". Subpages open on stone with a two-line heading and large photos, then alternate white and stone, and finish with one dark panel and a single line of previous and next links. Panels, photos and the footer share one width (1328px). Menu panels are a short list with a photo that follows the link. The footer is full width on near-black (#0e0e0d) and opens with a film of the river behind the Auto-City name. Faint, rounded lines of one thickness at the left edge show the sections of a page; the current one grows longer and turns dark grey. They are hidden in the hero and the footer. Homepage hero links turn into a line icon that draws itself on hover.</p>
       </section>
 
       <section id="ratio" style="margin-bottom: 5rem;">
@@ -1319,33 +1319,27 @@
       <!-- Section 7: App Download CTA (Friendly 3-Column Architecture) -->
       <section id="app-cta-architecture" style="margin-top: 4rem; margin-bottom: 5rem;">
         <div class="section-head">
-          <h2 class="section-title">App Download CTA Architecture (Section 7 - Version 2)</h2>
-          <p class="section-subtext">Atmospheric sky backdrop, 3D iPhone hardware mockup with live HTML/CSS UI inside, mouse perspective tilt, and QR download card.</p>
+          <h2 class="section-title">App section</h2>
+          <p class="section-subtext">One dark panel, the same width as every other panel (1328px): copy on the left, the phone in the middle, a photo on the right.</p>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
           <div class="swatch-card" style="padding: 1.5rem;">
-            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">3D Hardware Phone Chassis</h4>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-              Handcrafted CSS 3D iPhone 16 Pro mockup featuring brushed titanium rim, physical side buttons, glass Dynamic Island cutout, and hardware speaker slit.
-            </p>
-            <span class="token-code">CSS 3D perspective + titanium gradient + Dynamic Island</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Phone preview</h4>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">A flat phone showing the app's home screen. It moves a little slower than the page.</p>
+            <span class="token-code">.app-phone</span>
           </div>
 
           <div class="swatch-card" style="padding: 1.5rem;">
-            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Live HTML/CSS App Screen</h4>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-              100% interactive live code inside the device: weather widget, 4 quick action bentos, VIP fast pass barcode, upcoming festival card, and frosted floating bottom tab bar.
-            </p>
-            <span class="token-code">Zero static screenshot: 100% live DOM</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Store icons</h4>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">App Store and Google Play as plain white icons. They become links when the app is out.</p>
+            <span class="token-code">.app-stores, 34px</span>
           </div>
 
           <div class="swatch-card" style="padding: 1.5rem;">
-            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Atmospheric Sky Backdrop &amp; QR Pass</h4>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-              Sunlit radial cloud glow effects, animated gold sparkles, and a high-contrast QR card enabling seamless cross-device mobile app installation on iOS &amp; Android.
-            </p>
-            <span class="token-code">Sky gradients + sparkling stars + QR scanner</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">QR code</h4>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">Opens the website until the app is ready. Hidden on phones, where there is nothing to scan.</p>
+            <span class="token-code">Graphic/app-qr.svg</span>
           </div>
         </div>
 
@@ -1355,36 +1349,30 @@
         </div>
       </section>
 
-      <!-- Section: Enclosed Island Footer (Orchid Security Reference) -->
+      <!-- Section: Footer -->
       <section id="footer-architecture" style="margin-top: 4rem; margin-bottom: 5rem;">
         <div class="section-head">
-          <h2 class="section-title">Enclosed Island Footer (Orchid Security Benchmark)</h2>
-          <p class="section-subtext">Light-mode enclosed island architecture: 32px rounded floating card, 3x2 accreditation badge grid, multi-column navigation, and legal policy strip.</p>
+          <h2 class="section-title">Footer</h2>
+          <p class="section-subtext">Full width and black. A film of the river moves slowly behind the Auto-City name and fades into the sitemap.</p>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
           <div class="swatch-card" style="padding: 1.5rem;">
-            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">32px Floating Island Shell</h4>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-              Enclosed white surface (<code style="color: var(--color-blue-600); font-size: 0.8rem;">#ffffff</code>) with 32px curvature, sitting atop subtle slate ground (<code style="color: var(--color-blue-600); font-size: 0.8rem;">#f8fafc</code>) with soft atmospheric drop shadow and 1px border.
-            </p>
-            <span class="token-code">border-radius: 32px; box-shadow: 0 24px 60px -12px</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">River film and name</h4>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">The film moves slower than the page. The name is white with its gold stroke and spans the content width. A photo stands in for reduced motion and data saving.</p>
+            <span class="token-code">assets/videos/footer-river.mp4 and Graphic/auto-city-footer-name.svg</span>
           </div>
 
           <div class="swatch-card" style="padding: 1.5rem;">
-            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">3x2 Authentic Brand Badge Grid (Frameless)</h4>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-              Sourced directly from Wikipedia/Wikimedia &amp; official government portals (zero generated artifice): Tourism Malaysia, Penang State Government, Penang Global Tourism (mypenang.gov.my), Tripadvisor, Halal Malaysia (halal.gov.my), and MBSP Seberang Perai.
-            </p>
-            <span class="token-code">Frameless · 6 authentic brand marks · Graphic/badges/</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Sitemap columns</h4>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">Must Try, What's On, Explore, About and Contact, with the same items as the menu. Pages not designed yet say "Page coming soon".</p>
+            <span class="token-code">#c9c7bf on #0e0e0d, white on hover</span>
           </div>
 
           <div class="swatch-card" style="padding: 1.5rem;">
-            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Spring Tactile Social Row</h4>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-              Subtle circular full-radius icon buttons (LinkedIn, Facebook, X, YouTube, Instagram, TikTok) with 2.5px upward spring translation and brand blue illumination on hover.
-            </p>
-            <span class="token-code">transform: translateY(-2.5px); color: #1d4ed8</span>
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Partner marks</h4>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">The six marks keep their own colours, so they sit together on one white strip.</p>
+            <span class="token-code">Graphic/badges/</span>
           </div>
         </div>
       </section>

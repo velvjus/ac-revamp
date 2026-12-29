@@ -23,6 +23,7 @@
   add('.app-panel', 60, '.app-photo');
   add('.app-panel', -34, '.app-phone');
   add('.drift', 34, 'img');
+  add('.foot-scene', 90, '.foot-film');
   document.querySelectorAll('.whats-on-card').forEach(function (card, i) {
     items.push({ el: card.parentElement, t: card, by: i % 2 ? -26 : 0, now: null, seen: false });
   });
@@ -64,7 +65,7 @@
       seen.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.must-try-header, .must-try-grid, .whats-on-header, .whats-on-grid, .more-things-header, .more-things-grid, .brands-header-wrap, .brands-carousel-stage, .app-panel, .ac-footer-grid').forEach(function (group) {
+  document.querySelectorAll('.must-try-header, .must-try-grid, .whats-on-header, .whats-on-grid, .more-things-header, .more-things-grid, .brands-header-wrap, .brands-carousel-stage, .app-panel, .foot-scene, .ac-footer-grid').forEach(function (group) {
     group.classList.add('enter');
     Array.from(group.children).forEach(function (c, i) { c.style.setProperty('--i', i); });
     seen.observe(group);
