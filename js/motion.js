@@ -23,7 +23,7 @@
   add('.app-panel', 60, '.app-photo');
   add('.app-panel', -34, '.app-phone');
   add('.drift', 34, 'img');
-  add('.foot-scene', 90, '.foot-film');
+  add('.foot-scene', 50, '.foot-film');
   document.querySelectorAll('.whats-on-card').forEach(function (card, i) {
     items.push({ el: card.parentElement, t: card, by: i % 2 ? -26 : 0, now: null, seen: false });
   });
