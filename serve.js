@@ -120,7 +120,7 @@ console.log('='.repeat(50));
 console.log('  AUTO-CITY DUAL-VERSION LOCAL SERVERS');
 console.log('='.repeat(50));
 
-createStaticServer(v2Dir, v2Port, 'Version 2.0 (Active)');
+createStaticServer(v2Dir, v2Port, 'Version 3.0 (Active)');
 
 if (fs.existsSync(v1Dir)) {
   createStaticServer(v1Dir, v1Port, 'Version 1.0 (Snapshot)');
@@ -129,6 +129,6 @@ if (fs.existsSync(v1Dir)) {
 }
 
 console.log('='.repeat(50));
-console.log(`  -> Version 2 (Active v2):   http://localhost:${v2Port}/`);
+console.log(`  -> Version 3 (Active v3):   http://localhost:${v2Port}/`);
 console.log(`  -> Version 1 (Snapshot v1): http://localhost:${v1Port}/`);
 console.log('='.repeat(50));

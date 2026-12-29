@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-City : Front-End Revamp Showcase</title>
+  <script>
+    (function() {
+      const stored = localStorage.getItem('auto-city-theme');
+      const theme = stored || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <!-- Single Source of Truth Brand Tokens & Typography (Switzer Display & Body - Zero Monospace) -->
+  <link rel="stylesheet" href="css/brand-tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* Section-Specific Additions */
+    .metric-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: var(--font-weight-display, 700);
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .metric-caption {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .token-preview-strip {
+      display: flex;
+      gap: 0.45rem;
+      margin: 1.25rem 0;
+    }
+    .token-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      border: 1px solid var(--border-medium);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="showcase.html" class="brand-badge-link" aria-label="Auto-City Showcase Home">
+        <img src="Graphic/AutoCityLogo NEW.svg" alt="Auto-City" class="brand-logo-img">
+        <span class="brand-subtag">SHOWCASE</span>
+      </a>
+      <div class="nav-right-group">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-item-link">Live Homepage</a></li>
+          <li><a href="showcase.html" class="nav-item-link active">Showcase</a></li>
+          <li><a href="research.html" class="nav-item-link">Research & Data</a></li>
+          <li><a href="brand-guidelines.html" class="nav-item-link">Brand Guidelines</a></li>
+        </ul>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch between light and dark theme" title="Toggle theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label-text">Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-content">
+      <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span class="status-tag status-tag-active">
+          <span class="status-dot"></span>
+          Front-End Revamp Workspace : Version 3.0
+        </span>
+        <a href="https://github.com/velvjus/ac-revamp/tree/v3" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: var(--color-blue-600); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; background: var(--bg-surface); padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-weight: 500;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+          Branch: v3
+        </a>
+      </div>
+      <h1 class="hero-title">Auto-City Digital Showcase</h1>
+      <p class="hero-desc">
+        Central portal for reviewing revamped templates, living design system tokens, 70/20/10 visual balance, and market research findings.
+      </p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-primary">Open Live Homepage</a>
+        <a href="brand-guidelines.html" class="btn btn-secondary">Explore Brand System</a>
+        <a href="research.html" class="btn btn-secondary">Review Research Data</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Showcase Hub -->
+  <main class="section">
+    <div class="container">
+      
+      <!-- Performance & Architecture Metrics Strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem;">
+        <div class="metric-chip">
+          <div class="metric-number" style="color: var(--color-accent-red);">70 / 20 / 10</div>
+          <div class="metric-caption">70% White base, 20% Cobalt Blue structure, and 10% Racing Red accent.</div>
+        </div>
+        <div class="metric-chip">
+          <div class="metric-number" style="color: var(--color-blue-600);">Creato Display</div>
+          <div class="metric-caption">Display titles in Creato Display (max 700 bold), body in Switzer.</div>
+        </div>
+        <div class="metric-chip">
+          <div class="metric-number">Vector Insignia</div>
+          <div class="metric-caption">Clean traced SVG logo in `#e10021`, pure white, and monochrome.</div>
+        </div>
+        <div class="metric-chip">
+          <div class="metric-number">Dual Theme</div>
+          <div class="metric-caption">Clean White foundation with high-contrast Obsidian dark mode.</div>
+        </div>
+      </div>
+
+      <!-- Current proposals -->
+      <div class="section-head">
+        <h2 class="section-title">Homepage improvement proposals</h2>
+        <p class="section-subtext">The homepage and About Us are approved and set the standard. What's On, Community and Achievements now follow them.</p>
+      </div>
+      <p style="margin: 0 0 4rem;"><a href="index.html" class="btn btn-primary btn-sm">Open the new homepage</a> <a href="pages/about.html" class="btn btn-primary btn-sm">Open About Us</a> <a href="pages/events.html" class="btn btn-primary btn-sm">Open What's On</a> <a href="pages/csr.html" class="btn btn-primary btn-sm">Open Community</a> <a href="pages/achievements.html" class="btn btn-primary btn-sm">Open Achievements</a> <a href="proposals/index.html" class="btn btn-secondary btn-sm">See the three slides</a></p>
+
+      <!-- Version 3 mood boards -->
+      <div class="section-head">
+        <h2 class="section-title">Version 3 mood boards</h2>
+        <p class="section-subtext">Kept for reference. The current direction builds on version 2 instead.</p>
+      </div>
+      <div class="bento-grid" style="margin-bottom: 4rem;">
+        <a class="card bento-col-4" href="moodboards/after-dark.html" style="overflow: hidden; padding: 0; text-decoration: none;"><img src="moodboards/img/cover-dark.webp" alt="After Dark mood board" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;"><div style="padding: 1.25rem;"><h3 style="color: var(--text-primary);">After Dark</h3><p style="color: var(--text-secondary);">A night drive through Juru.</p></div></a>
+        <a class="card bento-col-4" href="moodboards/living-model.html" style="overflow: hidden; padding: 0; text-decoration: none;"><img src="moodboards/img/cover-model.webp" alt="Living Model mood board" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;"><div style="padding: 1.25rem;"><h3 style="color: var(--text-primary);">Living Model (recommended)</h3><p style="color: var(--text-secondary);">A 3D district that builds itself.</p></div></a>
+        <a class="card bento-col-4" href="moodboards/juru-weekend.html" style="overflow: hidden; padding: 0; text-decoration: none;"><img src="moodboards/img/cover-weekend.webp" alt="Juru Weekend mood board" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;"><div style="padding: 1.25rem;"><h3 style="color: var(--text-primary);">Juru Weekend</h3><p style="color: var(--text-secondary);">A warm weekend magazine.</p></div></a>
+      </div>
+      <p style="margin: -2.5rem 0 4rem;"><a href="moodboards/index.html" class="btn btn-primary btn-sm">Compare all three boards</a></p>
+
+      <!-- Core Living Documents Bento -->
+      <div class="section-head">
+        <h2 class="section-title">Core Design Documents</h2>
+        <p class="section-subtext">Living design tokens and online research intelligence driving page revamps.</p>
+      </div>
+
+      <div class="bento-grid" style="margin-bottom: 4rem;">
+        
+        <!-- Brand Guidelines Card (Span 8) -->
+        <article class="card bento-col-8 card-padded" style="justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Official Brandkit
+              </span>
+              <span class="token-code">brand-guidelines.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0.5rem;">
+              Brand Guidelines &amp; Tokens
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.925rem; max-width: 55ch; margin-bottom: 1.25rem;">
+              70/20/10 ratio architecture, complete 11-step Cobalt Blue scale, #e10021 Red accent, traced vector logo, and living UI components.
+            </p>
+            <div class="token-preview-strip">
+              <div class="token-dot" style="background: #ffffff;" title="White Base (70%)"></div>
+              <div class="token-dot" style="background: #1d4ed8;" title="Cobalt Blue (20%) #1d4ed8"></div>
+              <div class="token-dot" style="background: #0f2a5c;" title="Navy Cobalt #0f2a5c"></div>
+              <div class="token-dot" style="background: #e10021;" title="Racing Red Accent (10%)"></div>
+              <div class="token-dot" style="background: #090d16;" title="Obsidian Canvas #090d16"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+            <a href="brand-guidelines.html" class="btn btn-primary btn-sm">Open Brandkit</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="brand-guidelines.html" data-title="Brand Guidelines Inspection">
+              Live Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Version 3 Full Page Review Card (Span 4) -->
+        <article class="card bento-col-4 card-padded" style="border: 2px solid var(--color-accent-red); box-shadow: var(--shadow-hover); justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active" style="background: rgba(225, 0, 33, 0.1); color: var(--color-accent-red); border-color: rgba(225, 0, 33, 0.25);">
+                <span class="status-dot" style="background: var(--color-accent-red);"></span> Version 3 Active
+              </span>
+              <span class="token-code">index.html (Root)</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Version 3 Homepage (Landing)
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              RIVERPARK AUTO-CITY revamp served directly at root <code>index.html</code>: 7-section narrative flow, optimized mobile viewports, high-performance parallax motion, and polished UI design.
+            </p>
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #fee2e2; color: #b91c1c; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Root Landing</span>
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0284c7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">7 Sections</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Clean Vanilla JS</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+            <a href="index.html" class="btn btn-primary btn-sm" style="flex: 1;">Launch Homepage</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="index.html" data-title="Version 3 Homepage (Root index.html)">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Subpage: About Us Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Subpage · New
+              </span>
+              <span class="token-code">pages/about.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              About Us — Our Story
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Come for the day, stay for dinner: photos and numbers first, then what you will find, the timeline, vision and mission, and a message from the founders.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: var(--color-blue-50); color: var(--color-blue-600); border: 1px solid var(--color-blue-200); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Timeline</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Approved</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/about.html" class="btn btn-primary btn-sm" style="flex: 1;">Open About Us</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="pages/about.html" data-title="About Us — Our Story">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Subpage: What's On Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Subpage · New
+              </span>
+              <span class="token-code">pages/events.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              What's On
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Pick a day of the week to see what happens, then yearly festivals by month, past weekends, offers with codes to copy, and hiring the venue.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #fee2e2; color: #b91c1c; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Day picker</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Offers</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/events.html" class="btn btn-primary btn-sm" style="flex: 1;">Open What's On</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="pages/events.html" data-title="What's On">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Subpage: CSR Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Subpage · New
+              </span>
+              <span class="token-code">pages/csr.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              CSR &amp; Sustainability
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Looking after the river: clean-up numbers, a step-by-step of how kitchen scraps feed the gardens, regular days to join, and past projects.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #fee2e2; color: #b91c1c; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Compost steps</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Ways to join in</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/csr.html" class="btn btn-primary btn-sm" style="flex: 1;">Open CSR Page</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="pages/csr.html" data-title="CSR &amp; Sustainability">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Subpage: Achievements & Endorsements Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Subpage · New
+              </span>
+              <span class="token-code">pages/achievements.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Achievements &amp; Endorsements
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              State endorsement, past events, press articles with links, awards, partner quotes and the public bodies that back Auto-City.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: var(--color-blue-50); color: var(--color-blue-600); border: 1px solid var(--color-blue-200); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Press articles</span>
+              <span style="font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Event row</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/achievements.html" class="btn btn-primary btn-sm" style="flex: 1;">Open Accolades</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="pages/achievements.html" data-title="Achievements &amp; Endorsements">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 2: Must Try Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Section 2
+              </span>
+              <span class="token-code">components/must-try.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Section 2: Must Try
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              3 signature destination cards (Theme Park, Nadi Glamping, River Cruise) with inset photography padding on all sides, subtle hover lift, rAF scroll parallax + 3D mouse tilt.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">3-Card Grid</span>
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0284c7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Inset Padding</span>
+              <span style="font-size: 0.72rem; background: #ede9fe; color: #7c3aed; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Tilt &amp; Parallax</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#mustTry" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="components/must-try.html" data-title="Must Try Section (Version 3)">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 3: What's On Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Section 3
+              </span>
+              <span class="token-code">components/whats-on.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Section 3: What's On
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              4-card festival &amp; event highlight grid with inset padding, category tags removed, keeping strictly title, description, and event date metadata (replacing old Upcoming Events).
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: var(--color-blue-50); color: var(--color-blue-600); border: 1px solid var(--color-blue-200); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">4 Cards</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Title + Desc + Date</span>
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0283a7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Inset Padding</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#whatsOn" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="components/whats-on.html" data-title="What's On Section (Version 3)">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 4: Parallax Activity Highlight Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Section 4
+              </span>
+              <span class="token-code">#activitiesParallaxSection</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Section 4: Activity Parallax
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Interactive full-viewport dual-plane Swiper parallax slider highlighting Mini Zoo, River Cruise, Fun Fair, Mangrove Eco Boardwalk, and Championship Pickleball.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #ede9fe; color: #7c3aed; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Swiper Parallax</span>
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0284c7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Dual Plane</span>
+              <span style="font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">5 Experiences</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#activitiesParallaxSection" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="pages/home.html#activitiesParallaxSection" data-title="Parallax Activity Highlight">
+              Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 5: Discover our spaces and services. Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Section 5
+              </span>
+              <span class="token-code">components/more-things-to-do.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Discover our spaces and services.
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Tabbed services curtain-reveal engine highlighting: Team Building, Event Spaces, Accomodation, and Hubbiz - Office Space with high-fidelity generated photography.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: var(--color-blue-50); color: var(--color-blue-600); border: 1px solid var(--color-blue-200); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Temlis Acelia</span>
+              <span style="font-size: 0.72rem; background: #fff1d7; color: #92400e; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Curtain Reveal</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">4 Spaces</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#moreThingsToDo" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="components/more-things-to-do.html" data-title="Discover our spaces and services.">
+              Live Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 6: World-Class Brands Directory Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Section 6
+              </span>
+              <span class="token-code">components/brands-carousel.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              World-Class Brands at Auto-City
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Directory marquee featuring infinite continuous looping tracks (Porsche, Audi, Mercedes, Starbucks, Subway, etc.), feathered progressive edge blurs, and "Browse Directory" CTA.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #fef2f2; color: var(--color-accent-red); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Continuous Marquee</span>
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0284c7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Feathered Edges</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Directory CTA</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#brandsShowcase" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="components/brands-carousel.html" data-title="World-Class Brands Marquee Directory">
+              Live Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Section 7: App Download CTA Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Section 7
+              </span>
+              <span class="token-code">components/app-download-cta.html</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              App Download CTA (3D Phone &amp; Live UI)
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Full 3D hardware iPhone 16 Pro chassis with 100% live HTML/CSS Auto-City app UI, real-time mouse parallax 3D tilt, specular glass glare, and QR app store download.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0284c7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">3D Phone</span>
+              <span style="font-size: 0.72rem; background: #ede9fe; color: #7c3aed; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Live HTML/CSS</span>
+              <span style="font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">QR Pass</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#appDownload" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="components/app-download-cta.html" data-title="App Download CTA (Version 3)">
+              Live Preview
+            </button>
+          </div>
+        </article>
+
+        <!-- Enclosed Island Footer Card -->
+        <article class="card bento-col-4 card-padded" style="border: 1px solid var(--color-blue-400); box-shadow: var(--shadow-hover);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="status-tag status-tag-active">
+                <span class="status-dot"></span> Footer
+              </span>
+              <span class="token-code">#siteFooter (Orchid)</span>
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.35rem;">
+              Enclosed Island Footer
+            </h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Floating rounded island enclosure (32px radius), brand vector insignia with social row, structured destination navigation columns, 3x2 accreditation badge grid, and legal links.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; background: var(--color-blue-50); color: var(--color-blue-600); border: 1px solid var(--color-blue-200); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Orchid Reference</span>
+              <span style="font-size: 0.72rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Light Mode</span>
+              <span style="font-size: 0.72rem; background: #e0f2fe; color: #0284c7; padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 600;">Island Enclosure</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+            <a href="pages/home.html#siteFooter" class="btn btn-primary btn-sm" style="flex: 1;">View on Home</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-preview-url="components/footer.html" data-title="Enclosed Island Footer (Orchid Security Light Mode)">
+              Live Preview
+            </button>
+          </div>
+        </article>
+
+      </div>
+  </main>
+
+  <!-- Live Inspection Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-window">
+      <div class="modal-toolbar">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <h3 style="font-size: 0.95rem; font-family: var(--font-display); color: var(--text-primary);" id="modalTitle">Viewport Inspection</h3>
+          <div class="viewport-toggle-group">
+            <button type="button" class="viewport-btn active" data-width="100%">100% Desktop</button>
+            <button type="button" class="viewport-btn" data-width="1024px">1024px Laptop</button>
+            <button type="button" class="viewport-btn" data-width="768px">768px Tablet</button>
+            <button type="button" class="viewport-btn" data-width="390px">390px Mobile</button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <a href="#" target="_blank" class="btn btn-secondary btn-sm" id="modalExternalLink">New Window ↗</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="closeModalBtn">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-frame-stage">
+        <iframe src="about:blank" class="modal-frame" id="previewIframe"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Auto-City Front-End Revamp Hub : Engineered for pixel-perfect design reviews.</p>
+    </div>
+  </footer>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

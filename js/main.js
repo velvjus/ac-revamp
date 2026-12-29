@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const panels = islandMegamenu.querySelectorAll('[data-megamenu-panel]');
     let closeTimeout = null;
     let activeTarget = null;
+    let justEscaped = false;
 
     const openPanel = (targetKey, triggerEl) => {
       if (closeTimeout) {
@@ -271,14 +272,38 @@ document.addEventListener('DOMContentLoaded', () => {
         openPanel(targetKey, trigger);
       });
 
-      // Keyboard focus triggers panel opening
+      // Keyboard focus triggers panel opening, except when Escape has just closed it
       trigger.addEventListener('focus', () => {
-        openPanel(targetKey, trigger);
+        if (!justEscaped) openPanel(targetKey, trigger);
       });
 
       // Mouseleave schedules delayed close
       trigger.addEventListener('mouseleave', () => {
         scheduleClose();
+      });
+    });
+
+    // Links without a panel close whatever is open
+    document.querySelectorAll('.island-nav-link:not([data-megamenu-target])').forEach(link => {
+      link.addEventListener('mouseenter', closeMegamenu);
+      link.addEventListener('focus', closeMegamenu);
+    });
+
+    // Down arrow moves from a menu item into its panel
+    megamenuTriggers.forEach(trigger => {
+      trigger.addEventListener('keydown', (e) => {
+        const first = islandMegamenu.querySelector('.island-megamenu-panel.active .menu-list :is(a, button)');
+        if (e.key === 'ArrowDown' && first) { e.preventDefault(); setTimeout(() => first.focus(), 60); }
+      });
+    });
+
+    // The photo follows the link you point at
+    panels.forEach(panel => {
+      const photos = panel.querySelectorAll('.menu-photos img');
+      panel.querySelectorAll('.menu-list :is(a, button)').forEach((link, n) => {
+        const show = () => photos.forEach((img, i) => img.classList.toggle('on', i === n));
+        link.addEventListener('mouseenter', show);
+        link.addEventListener('focus', show);
       });
     });
 
@@ -298,8 +323,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Nav anchor links close megamenu upon clicking to scroll to target
     megamenuTriggers.forEach(trigger => {
       if (trigger !== kebabBtn) {
+        // Must Try and Explore have no page yet, so their names only open the panel
         trigger.addEventListener('click', () => {
-          closeMegamenu();
+          if (trigger.tagName === 'BUTTON') openPanel(trigger.dataset.megamenuTarget, trigger); else closeMegamenu();
         });
       }
     });
@@ -337,13 +363,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape' && islandMegamenu.classList.contains('open')) {
         const currentActive = document.querySelector('[data-megamenu-target].megamenu-active');
         closeMegamenu();
+        justEscaped = true;
         if (currentActive) currentActive.focus();
+        justEscaped = false;
       }
     });
 
     // Keyboard shortcut (Cmd+K / Ctrl+K) to instantly open search dropdown
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (kebabBtn && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openPanel('more', kebabBtn);
         const searchInput = document.getElementById('megamenuSearchInput');
@@ -383,6 +411,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+
+  // Menu items whose page is not designed yet say so when chosen
+  document.querySelectorAll('[data-soon]').forEach(item => {
+    const text = item.querySelector('span'), before = text.textContent;
+    let timer;
+    item.addEventListener('click', () => {
+      text.textContent = 'Page coming soon';
+      clearTimeout(timer);
+      timer = setTimeout(() => { text.textContent = before; }, 1800);
+    });
+  });
 
   const islandMobileToggle = document.getElementById('islandMobileToggle');
   const islandMobileCard = document.getElementById('islandMobileCard') || document.getElementById('islandMobileDrawer');

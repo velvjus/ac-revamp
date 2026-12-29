@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three mood boards | Auto-City v3</title>
+<meta name="description" content="Three design directions for the Auto-City website: After Dark, The Living Model and Juru Weekend.">
+<link rel="icon" href="../Graphic/auto-city-logo.svg">
+<link rel="stylesheet" href="css/board.css">
+<style>
+@font-face{font-family:Creato;src:url(../fonts/CreatoDisplay-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Creato;src:url(../fonts/CreatoDisplay-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-latin-wdth-normal.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Besley;src:url(fonts/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+body{background:#fff;color:#15181a;font:400 18px/1.55 Creato,Arial,sans-serif}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.02}
+header{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;padding-block:26px 30px}
+header img{width:140px;flex:none}header .l{flex-basis:100%}
+h1{font-size:clamp(33px,5.3vw,92px);line-height:.96;width:min(100%,11.5em);margin-left:-.04em}
+header p{margin-left:auto;max-width:36ch;font-size:17px;line-height:1.45}
+.three{display:flex;height:calc(100svh - 250px);min-height:600px}
+.three a{position:relative;flex:1 1 0;overflow:hidden;color:#fff;text-decoration:none;transition:flex-grow .9s cubic-bezier(.16,1,.3,1)}
+.three a>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.three a:hover>img{transform:scale(1.03)}
+.three div{position:absolute;inset:auto 0 0;padding:clamp(18px,2vw,34px);min-height:208px}
+.three h2{font-size:clamp(34px,4vw,68px);white-space:nowrap;margin-bottom:12px}
+.three p{max-width:32ch;min-height:4.7em}
+.three span{display:inline-block;margin-top:14px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;font-weight:500}
+.p1 div{background:#0a0b0d}.p1 h2{font-family:"Mona Sans";font-stretch:118%;font-weight:600;font-size:clamp(28px,3.4vw,58px)}
+.p2 div{background:#e4e5e1;color:#17211b}.p3 div{background:#12382c}.p3 h2{font-family:Besley;font-weight:650;font-size:clamp(28px,3.4vw,60px)}
+@media (hover:hover) and (min-width:761px){.three:hover a{flex-grow:.86}.three a:hover,.three a:focus-visible{flex-grow:1.5}}
+section{padding-block:clamp(90px,10vw,160px) 0}
+.pick{display:grid;grid-template-columns:6fr 5fr;gap:clamp(30px,5vw,90px);align-items:center}
+.pick h2,.two h2{font-size:clamp(38px,5vw,80px);margin-bottom:28px}
+.pick p+p{margin-top:18px}.pick p{max-width:56ch}
+.pick img{width:calc(100% + var(--m));max-width:none}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:4px;background:#15181a;color:#fff;text-decoration:none;font-weight:500;margin-top:30px}.btn:hover{background:#34393c}
+table{width:100%;border-collapse:collapse;margin-top:clamp(36px,4vw,64px);font-size:17px;line-height:1.45}
+th{text-align:left;font-weight:500;vertical-align:top;padding:18px 22px 18px 0}thead th{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em}
+td{vertical-align:top;padding:18px 22px;width:27%}thead th+th{padding-left:22px}
+td:nth-child(3),th:nth-child(3){background:#eceee9}
+.two{display:grid;grid-template-columns:4fr 7fr;gap:40px clamp(40px,6vw,110px)}
+.two li+li{margin-top:26px}.two h3{font-size:clamp(21px,1.8vw,27px);letter-spacing:-.015em;margin-bottom:6px;line-height:1.2}.two li p{max-width:62ch}
+footer{padding-block:clamp(90px,10vw,150px) 60px}
+@media (max-width:1000px){header p{margin-left:0}}
+@media (max-width:760px){header{padding-block:20px 24px}h1{width:100%}header p{margin-left:0}.three{flex-direction:column;height:auto}.three a{flex:none;height:auto}.three a>img{position:static;height:92vw}.three div{position:static;min-height:0}.three p{min-height:0}
+ .pick,.two{grid-template-columns:1fr}.pick img{width:calc(100% + 2*var(--m));margin-left:calc(-1*var(--m))}
+ table,tbody,tr,td,th{display:block;width:auto}thead{display:none}tr{margin-bottom:34px}tbody th{padding:0 0 8px;font-size:21px}td,td:nth-child(3){padding:10px 0;background:none}td::before{content:attr(data-b);display:block;font-weight:500}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="l"><img src="../Graphic/auto-city-logo.svg" alt="Auto-City"></div><h1>Three ways <span style="white-space:nowrap">Auto-City</span> could look</h1><p>Open each one and scroll. Each board shows samples from the homepage and the three corporate pages, which will be built as separate pages.</p></header>
+<main>
+<div class="three">
+  <a class="p1" href="after-dark.html"><img src="img/cover-dark.webp" alt=""><div><h2>After Dark</h2><p>A night drive through Juru. Headlights, wet roads and one red light.</p><span>Open After Dark</span></div></a>
+  <a class="p2" href="living-model.html"><img src="img/cover-model.webp" alt=""><div><h2>Living Model</h2><p>A scale model of the district that builds itself, from swamp to city, as you scroll.</p><span>Open Living Model</span></div></a>
+  <a class="p3" href="juru-weekend.html"><img src="img/cover-weekend.webp" alt=""><div><h2>Juru Weekend</h2><p>A warm weekend magazine about the food, the families and the river.</p><span>Open Juru Weekend</span></div></a>
+</div>
+
+<section class="pick wrap"><div data-in><h2>I would choose<br>the Living Model</h2>
+  <p>Auto-City has one story nobody else can tell: a swamp and a stalled tower became a place people drive out to. This is the only board where the design itself tells that story.</p>
+  <p>It also has the calm, precise feel you like in Apple and Tesla without copying either. It stays light, so the approved homepage changes least in spirit. It can borrow After Dark's mood too: press “See it at night” on its first screen.</p>
+  <a class="btn" href="living-model.html">Open Living Model</a></div>
+  <img data-in style="--i:1" src="img/cover-night.webp" alt="The scale model of Auto-City at night, with warm light under the lanterns" loading="lazy"></section>
+
+<section class="wrap"><table><thead><tr><th scope="col">Side by side</th><th scope="col">After Dark</th><th scope="col">Living Model</th><th scope="col">Juru Weekend</th></tr></thead><tbody>
+<tr><th scope="row">Feels closest to</th><td data-b="After Dark">Tesla, Porsche</td><td data-b="Living Model">Apple, a design museum</td><td data-b="Juru Weekend">A travel magazine</td></tr>
+<tr><th scope="row">Timeline</th><td data-b="After Dark">Drive a night road with the years painted on it</td><td data-b="Living Model">Watch the district build itself</td><td data-b="Juru Weekend">Follow a boat down the river</td></tr>
+<tr><th scope="row">Origin story</th><td data-b="After Dark">Dark pictures light up as you reach them</td><td data-b="Living Model">Objects float between the lines</td><td data-b="Juru Weekend">Photo prints you can pick up and move</td></tr>
+<tr><th scope="row">Three.js 3D</th><td data-b="After Dark">Yes, the road</td><td data-b="Living Model">Yes, the whole district</td><td data-b="Juru Weekend">No, only a water effect</td></tr>
+<tr><th scope="row">Homepage change</th><td data-b="After Dark">Large. The page turns dark</td><td data-b="Living Model">Moderate. New first screen, calmer colours</td><td data-b="Juru Weekend">Moderate. New photos and headlines</td></tr>
+<tr><th scope="row">Needs from Auto-City</th><td data-b="After Dark">Night photography</td><td data-b="Living Model">Site plan and current tenant list</td><td data-b="Juru Weekend">A full photo shoot</td></tr>
+<tr><th scope="row">Main risk</th><td data-b="After Dark">Looks like other car brands</td><td data-b="Living Model">The most build work</td><td data-b="Juru Weekend">Weak without real photos</td></tr>
+</tbody></table></section>
+
+<section class="two wrap"><h2 data-in>What shaped these</h2><ul>
+  <li data-in><h3>Auto-City's own story</h3><p>Its <a href="https://autocity.com.my/about-us/">About page</a> says a crisis turned a swamp into a city. The current design explains it in paragraphs. All three boards show it instead.</p></li>
+  <li data-in><h3>How the place feels</h3><p>Google Maps shows 4.2 out of 5 for Juru Auto City. Guides and news describe a drive-out place for the mainland: outdoor dining, late nights, big family events and now <a href="https://www.thestar.com.my/lifestyle/travel/2025/11/12/a-river-cruise-in-penang-that039s-fun-and-educational">otters and kingfishers</a> on the river cruise. I could read the ratings but not the individual Google reviews.</p></li>
+  <li data-in><h3>Car destinations</h3><p><a href="https://www.autostadt.de/en/home">Autostadt</a> and the <a href="https://www.petersen.org/">Petersen museum</a> open with one big picture and one plain line. They leave the small labels and badges out.</p></li>
+  <li data-in><h3>Districts</h3><p><a href="https://www.kingscross.co.uk/about-the-development">King's Cross</a> tells its history honestly, bad years included, and puts numbers in normal sentences.</p></li>
+  <li data-in><h3>Car brands</h3><p><a href="https://www.porsche.com/international/">Porsche</a> and <a href="https://rivian.com/">Rivian</a> let the photograph fill the screen and use almost no colour in the interface.</p></li>
+</ul></section>
+
+<section class="two wrap"><h2 data-in>True on every board</h2><ul>
+  <li data-in><h3>Three separate pages</h3><p>About Us, CSR, and Achievements and Endorsements each get their own page and their own opening. The tab switcher goes away.</p></li>
+  <li data-in><h3>Red and blue step back</h3><p>Red stays with the logo and real red things. Blue is gone. Buttons are the only things that look like buttons.</p></li>
+  <li data-in><h3>Pictures are stand-ins</h3><p>The photographs, objects and scale model here are generated to set the mood. They do not show the real Auto-City and need replacing with real photos before launch.</p></li>
+  <li data-in><h3>Facts to confirm</h3><p>25 years, 30+ showrooms and 50+ places to eat come from the current site. Auto-City should confirm them, along with the timeline dates.</p></li>
+</ul></section>
+</main>
+<footer class="wrap"><p>Auto-City v3, December 2026.</p></footer>
+<script src="lib/lenis.min.js"></script><script src="js/board.js"></script>
+</body></html>

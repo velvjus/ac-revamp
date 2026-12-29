@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Dark | Auto-City mood board</title>
+<meta name="description" content="Mood board one for Auto-City: a night drive through Juru, lit by headlights, lanterns and one red tail light.">
+<link rel="icon" href="../Graphic/auto-city-logo.svg">
+<link rel="stylesheet" href="css/board.css">
+<style>
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-latin-wdth-normal.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--road:#0a0b0d;--lift:#15171a;--beam:#f3efe6;--dim:#a9a69f;--lamp:#ffd7a3;--tail:#d02a2f}
+body{background:var(--road);color:var(--beam);font:400 18px/1.55 "Mona Sans",Arial,sans-serif}
+h1,h2,h3,.big{font-stretch:118%;font-weight:600;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(34px,5vw,84px)}
+.say{font-size:clamp(22px,2.2vw,34px);line-height:1.28;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:var(--beam);color:#0a0b0d;text-decoration:none;font-weight:600;border-radius:0;transition:background .25s,transform .25s cubic-bezier(.16,1,.3,1)}
+.btn:hover{background:var(--lamp)}.btn:active{transform:scale(.97)}.btn.alt{background:#26292e;color:var(--beam)}.btn.alt:hover{background:#363a40}
+.strip,.note{background:#e8e5de;color:#121315}
+.note{padding:18px var(--m);font-size:17px}.note p{max-width:74ch}
+.hero{position:relative;height:calc(100svh - 48px);min-height:600px;overflow:hidden;background:#07080a}
+.hero>img,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:34px;padding:22px var(--m)}
+.hero nav img{width:158px}.hero nav a{text-decoration:none;font-weight:500}.hero nav a:first-child{margin-right:auto}
+.hero nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero .copy{position:absolute;z-index:1;left:var(--m);bottom:clamp(28px,5vh,56px)}
+h1{font-size:clamp(44px,6.5vw,118px);line-height:.92;margin-left:-.04em}
+.hero p{max-width:34ch;font-size:20px;margin:26px 0}
+.look{padding-block:clamp(90px,11vw,180px) 0}
+.look .top{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end}
+.sw{display:grid;grid-template-columns:5fr 4fr 3fr;margin-top:clamp(50px,6vw,90px);align-items:stretch}
+.sw>*{position:relative;min-height:clamp(260px,38vw,640px)}
+.sw img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.sw .c{display:grid;grid-template-rows:5fr 2fr .35fr;}
+.sw .c b{padding:18px;font-weight:500;display:flex;align-items:end}
+.spec{padding-block:clamp(60px,8vw,130px);display:grid;grid-template-columns:8fr 4fr;gap:40px;align-items:end;overflow:hidden}
+.spec .big{font-size:clamp(70px,15.5vw,270px);line-height:.8;margin-left:-.05em}
+.spec .big i{font-style:normal;display:block;font-stretch:75%;font-weight:300;letter-spacing:-.045em}
+.about{padding-block:clamp(90px,10vw,160px) 0;background:var(--lift)}
+.about .lead{display:grid;grid-template-columns:5fr 6fr;gap:40px}
+.lane{position:relative;height:clamp(1500px,150vw,2500px);margin-top:40px;overflow:hidden;perspective:900px}
+.lane .num{position:absolute;display:grid;gap:18px}
+.lane .big{font-size:var(--s);line-height:.76;letter-spacing:-.065em;transform-origin:50% 100%;will-change:transform}
+.lane p{max-width:26ch}
+.lane figure{position:absolute;overflow:hidden}.lane figure img{width:100%;transition:filter 1.2s}
+.js .lane figure[data-lit] img{filter:brightness(.12)}.js .lane figure[data-lit].on img{filter:none;transition-delay:.25s}
+.js .lane figure[data-in]{transform:none;opacity:1}
+.lane .say{position:absolute;max-width:20em}
+.drive{height:720vh;background:var(--road)}
+.caps{position:absolute;z-index:2;left:var(--m);bottom:clamp(28px,6vh,64px);width:min(430px,calc(100vw - 2*var(--m)));display:grid;pointer-events:none}
+.caps li{grid-area:1/1;align-self:end;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .7s cubic-bezier(.16,1,.3,1);background:#0a0b0d;padding:24px 28px 26px}
+.caps li.on{opacity:1;transform:none;transition-delay:.15s}
+.caps h3{font-size:clamp(28px,3vw,48px);margin-bottom:14px}
+.csr{position:relative;min-height:112svh;display:grid;align-items:end;overflow:hidden}
+.csr>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.csr::before{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(#0a0f1400,#0a0f14d9);z-index:1}
+.csr .in{z-index:2;position:relative;padding-block:42vh clamp(60px,7vw,110px);display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end;width:100%}
+.dawn{background:#c9d3dc;color:#10161c;padding-block:clamp(80px,9vw,150px);display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,5vw,90px);align-items:center}
+.ach{padding-block:clamp(90px,10vw,170px);position:relative;min-height:100svh;overflow:hidden}
+.ach .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.ach .bg img.on{opacity:.4}
+.ach .in{position:relative}
+.ach li{margin-top:clamp(36px,4.6vw,72px);opacity:.58;transition:opacity .5s}
+.ach li.on{opacity:1}.ach li h3{font-size:clamp(30px,5.2vw,92px);max-width:13em;margin-bottom:14px;line-height:1.02}
+.ach a{text-decoration:none}.ach a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.how{background:#e8e5de;color:#121315;padding-block:clamp(90px,10vw,160px)}
+.how .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(40px,8vw,140px);margin-top:60px}
+.how h3{font-size:clamp(21px,1.9vw,28px);margin-bottom:12px;letter-spacing:-.02em}.how .cols p{max-width:54ch}
+.next{display:flex;flex-wrap:wrap;gap:12px;margin-top:70px}.how .btn{background:#121315;color:#e8e5de}.how .btn.alt{background:#cfcbc1;color:#121315}
+@media (max-width:760px){
+ .hero nav a:not(:first-child){display:none}.hero>img,.hero>canvas{object-position:72% 50%}.hero p{font-size:18px;margin:18px 0}
+ .look .top,.spec,.about .lead,.csr .in,.dawn,.how .cols{grid-template-columns:1fr}
+ .sw{grid-template-columns:3fr 2fr}.sw>*:first-child{grid-column:1/-1;min-height:62vw}
+ .lane{height:auto;display:flow-root}.lane>*{position:relative!important;inset:auto!important;width:auto!important;margin:0 var(--m) 60px;padding:0!important}
+ .lane figure{margin-inline:0 14vw}.lane figure:nth-of-type(even){margin-inline:22vw 0}.lane .num:nth-of-type(2){margin-left:34vw}
+ .csr .in{padding-top:52vh}
+}
+@media (min-width:761px) and (max-width:1100px){.hero nav{gap:20px}.hero nav a{white-space:nowrap}.say{font-size:20px;max-width:15em!important}}
+</style>
+</head>
+<body>
+<div class="strip"><a href="index.html">All boards</a><a href="after-dark.html" aria-current="page">After Dark</a><a href="living-model.html">Living Model</a><a href="juru-weekend.html">Juru Weekend</a></div>
+<header class="hero" id="hero">
+  <img src="img/night-hero.webp" alt="A dark coupe on wet asphalt outside a glowing showroom at night">
+  <canvas id="beam" aria-hidden="true"></canvas>
+  <nav aria-label="Sample site menu"><a href="#hero"><img src="../Graphic/auto-city-logo-white.svg" alt="Auto-City"></a><a href="#look">Must try</a><a href="#look">What's on</a><a href="#about">About us</a><a href="#csr">CSR</a><a href="#ach">Achievements</a></nav>
+  <div class="copy"><h1>Juru wakes up<br>after dark</h1><p>Showrooms, open-air dinners and a river cruise on the Penang mainland.</p><a class="btn" href="#look">Plan your visit</a></div>
+</header>
+<main>
+<section class="look" id="look">
+  <div class="top wrap"><h2 data-in>Black, headlight<br>and one red light</h2><p data-in style="--i:1">Everything is lit by something real: a headlight, a lantern, a wok. Red only appears as a light. Blue is gone, and no button is ever red.</p></div>
+  <div class="sw">
+    <div data-in><img src="img/night-taillight.webp" alt="Rain on the rear of a black car with a thin red tail light"></div>
+    <div data-in style="--i:1"><img src="img/night-satay.webp" alt="Satay over glowing charcoal, fanned by hand"></div>
+    <div class="c" data-in style="--i:2"><b style="background:#e8e5de;color:#121315">Headlight</b><b style="background:var(--lamp);color:#121315">Lantern</b><b style="background:var(--tail)" aria-label="Tail light red"></b></div>
+  </div>
+  <div class="spec wrap"><div class="big" data-in>Juru<i>after dark</i></div><p data-in style="--i:1">Mona Sans, used at two extremes. Wide for headlines, like lettering on the back of a car. Narrow and light for long lines, like a road sign passing.</p></div>
+</section>
+
+<div class="note"><p>Sample from the About Us page. Each picture is dark until you reach it, then the light comes on. The numbers stand on their own.</p></div>
+<section class="about" id="about">
+  <div class="wrap lead"><h2 data-in>About Us</h2><p class="say" data-in style="--i:1">Auto-City was built on land that had been written off as swamp. People now come for a test drive and stay for dinner by the river.</p></div>
+  <div class="lane">
+    <figure data-in data-lit style="right:0;top:1%;width:58%"><img src="img/night-road.webp" alt="Light trails on a curved road seen from above at night" loading="lazy"></figure>
+    <div class="num" data-in style="left:var(--m);top:7%"><span class="big" style="--s:clamp(170px,30vw,560px)">30+</span><p>car showrooms, from everyday brands to the ones you slow down to look at.</p></div>
+    <p class="say" data-in style="right:var(--m);top:30%">In the 1990s this was swamp. The plan was a corporate tower. Then the 1997 crisis stalled it.</p>
+    <figure data-in data-lit style="left:0;top:36%;width:47%"><img src="img/night-lanterns.webp" alt="Paper lanterns over an open-air dining street" loading="lazy"></figure>
+    <div class="num" data-in style="right:var(--m);top:47%"><span class="big" style="--s:clamp(130px,21vw,400px)">50+</span><p>places to eat, from a quick laksa to a long supper.</p></div>
+    <p class="say" data-in style="left:var(--m);top:59%">So the founders, Gary and Bee Lee, changed the plan. Cars, food and open air.</p>
+    <figure data-in data-lit style="right:8%;top:67%;width:50%"><img src="img/night-wok.webp" alt="Noodles tossed over a tall flame" loading="lazy"></figure>
+    <div class="num" data-in style="left:var(--m);top:77%"><span class="big" style="--s:clamp(120px,17vw,320px)">25</span><p>years of cars, dinners and big nights out.</p></div>
+  </div>
+</section>
+
+<div class="note"><p>Sample from the About Us page. This is the timeline. Keep scrolling to drive through it. Each year is painted on the road and its picture lights up as you arrive.</p></div>
+<section class="scene drive" id="drive" aria-label="Timeline from the 1990s to 2025">
+  <div class="stage"><canvas id="road" aria-hidden="true"></canvas>
+    <ol class="caps">
+      <li><h3>The swamp</h3><p>In the 1990s the land beside Sungai Juru was mangrove and mud, and few people saw a future in it.</p></li>
+      <li><h3>The tower stops</h3><p>1997. A corporate tower is approved just as the Asian financial crisis hits, and the plan stalls.</p></li>
+      <li><h3>Cars move in</h3><p>2003. The company behind Auto-City is registered, and the plan turns to showrooms people can walk between.</p></li>
+      <li><h3>Lanterns go up</h3><p>2007. The Penang International Lantern Festival is held here, one of many big nights to come.</p></li>
+      <li><h3>Dinner feeds the garden</h3><p>2017. Food waste from the restaurants is turned into compost for the vegetable plots.</p></li>
+      <li><h3>The river opens</h3><p>2025. After years of cleaning, boats carry visitors down Sungai Juru to the sea.</p></li>
+    </ol></div>
+</section>
+
+<div class="note"><p>Sample from the CSR page. The site moves from night to dawn here, so this page feels different from the rest.</p></div>
+<section class="csr" id="csr"><img src="img/night-mangrove.webp" alt="Mangrove roots in still water at first light" data-drift="-60" loading="lazy">
+  <div class="in wrap"><h2 data-in>By morning, the<br>river has it back</h2><p data-in style="--i:1">Sungai Juru was once full of rubbish. Clean-ups by the council, volunteers and Auto-City have brought back otters, kingfishers and a two-hour river cruise.</p></div></section>
+<section class="dawn wrap"><img data-in src="img/day-compost.webp" alt="Dark compost falling from an open hand into a planter of young greens" loading="lazy"><div data-in style="--i:1"><h2 style="font-size:clamp(28px,3.2vw,52px);margin-bottom:20px">What leaves the kitchen stays here</h2><p>Food waste is collected from the restaurants and composted on site. The kitchens' water is filtered and used again on the landscaping.</p></div></section>
+
+<div class="note"><p>Sample from the Achievements and Endorsements page. Each name lights the scene behind it as you scroll to it.</p></div>
+<section class="ach" id="ach">
+  <div class="bg" aria-hidden="true"><img src="img/night-crowd.webp" alt=""><img src="img/night-boat.webp" alt=""><img src="img/night-lanterns.webp" alt=""></div>
+  <div class="in wrap"><h2 data-in style="font-size:clamp(24px,2.4vw,38px)">Achievements and Endorsements</h2>
+  <ul><li><h3>Penang State Government</h3><p>Endorsed Auto-City as a tourist destination.</p></li>
+  <li><a href="https://www.thestar.com.my/lifestyle/travel/2025/11/12/a-river-cruise-in-penang-that039s-fun-and-educational"><h3>The Star</h3><p>“A river cruise in Penang that's fun and educational”, November 2025</p></a></li>
+  <li><a href="https://www.dailyexpress.com.my/news/96824/transforming-juru-auto-city-into-nature-friendly-shopping-destination/"><h3>Daily Express</h3><p>“Transforming Juru Auto-City into nature-friendly shopping destination”</p></a></li></ul></div>
+</section>
+</main>
+<footer class="how"><div class="wrap"><h2 data-in>How this would be built</h2>
+  <div class="cols">
+    <div data-in><h3>The headlights</h3><p>A small light effect on one photograph. The beams follow the pointer, and on a phone they sweep slowly by themselves.</p></div>
+    <div data-in><h3>The road</h3><p>Three.js, already running on this board. Pictures and years can be swapped without touching the 3D.</p></div>
+    <div data-in><h3>On the homepage</h3><p>This is the biggest change. The whole page goes dark, so the bright event posters and brand logos would need new frames.</p></div>
+    <div data-in><h3>The trade-off</h3><p>It looks closest to Tesla and Porsche, and other car brands look like this too. Families and daytime visitors get less of the story.</p></div>
+  </div><div class="next"><a class="btn" href="living-model.html">Next board: Living Model</a><a class="btn alt" href="index.html">Compare all three</a></div></div></footer>
+<script src="lib/three.min.js"></script><script src="lib/lenis.min.js"></script><script src="js/board.js"></script><script src="js/road.js"></script>
+<script>
+(function(){
+  /* headlights: aim follows the pointer, the wet ground answers */
+  const c=document.getElementById('beam');let mx=.12,my=.2,x=.3,y=.25,seen=0,on0=null;
+  if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=1-(e.clientY-r.top)/r.height;seen=1},{passive:true});
+  Board.picture(c,'img/night-hero.webp',`
+    uniform vec2 aim;uniform float on;
+    float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    void main(){vec2 q=cover(v);vec3 c=texture2D(img,q).rgb;float a=isz.x/isz.y;vec2 L=vec2(.514,.415);
+      vec2 d=(q-L)*vec2(a,1.);vec2 t=normalize((cover(aim)-L)*vec2(a,1.)+vec2(-.0001,0.));float al=dot(d,t),ac=abs(dot(d,vec2(-t.y,t.x)));
+      float w=.012+al*.2;float cone=al>0.?exp(-ac*ac/(w*w)*1.6)*exp(-al*1.15)*smoothstep(0.,.05,al):0.;
+      float ground=smoothstep(.43,.34,q.y);float mist=.55+.75*n(vec2(q.x*7.-time*.12,q.y*11.+time*.05))*n(q*23.+time*.2);
+      float r=length(d);float flare=.0016/(r*r+.0011)+.012/(r+.04);
+      vec3 W=vec3(1.,.93,.8);
+      float text=1.-.62*smoothstep(.62,.3,v.x)*smoothstep(.62,.42,v.y);vec3 lit=c*(on*cone*(2.2+ground*3.2))+W*on*cone*(.085+.08*ground)*mist;lit*=text;c+=lit/(1.+lit*2.2);c+=W*on*min(flare,1.5)*.55;
+      vec2 m=vec2(d.x,(q.y-.345)*1.);c+=W*on*.1*exp(-m.x*m.x*260.)*exp(-m.y*m.y*90.);
+      c+=(h(v*res+fract(time))-.5)*.016;gl_FragColor=vec4(c,1.);}`,
+    t=>{if(on0===null)on0=t+.5;const k=t-on0;let o=k<0?0:k<.12?.5:k<.22?.05:Board.smooth(.22,.7,k);if(Board.still)o=1;if(!seen&&!Board.still){mx=.1+.2*Math.sin(t*.5);my=innerWidth<760?.52+.05*Math.sin(t*.37):.44+.07*Math.sin(t*.37)}x+=(mx-x)*.07;y+=(my-y)*.07;return{aim:[x,y],on:o,focus:innerWidth<760?[.6,.5]:[.62,.4]}});
+
+  const box=document.getElementById('drive'),caps=[...box.querySelectorAll('.caps li')];let was=-1,road=null;
+  const start=()=>{road=NightRoad(document.getElementById('road'),[['1990','night-mangrove'],['1997','night-taillight'],['2003','night-road'],['2007','night-lanterns'],['2017','night-satay'],['2025','night-boat']].map(s=>({year:s[0],img:'img/'+s[1]+'.webp'})))};
+  (document.fonts&&document.fonts.load?document.fonts.load('700 100px "Mona Sans"'):Promise.resolve()).then(start,start);
+  Board.whileVisible(box,()=>{const p=Board.progress(box);if(road)road.at(p);const i=Math.min(5,Math.floor(p*5.58+.03));if(i!==was){was=i;caps.forEach((e,k)=>e.classList.toggle('on',k===i))}});
+
+  const rows=[...document.querySelectorAll('.ach li')],bgs=[...document.querySelectorAll('.ach .bg img')];
+  Board.whileVisible(document.getElementById('ach'),()=>{let b=0,m=1e9;rows.forEach((r,i)=>{const q=r.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-innerHeight*.52);if(d<m){m=d;b=i}});rows.forEach((r,i)=>r.classList.toggle('on',i===b));bgs.forEach((r,i)=>r.classList.toggle('on',i===b))});
+})();
+</script>
+</body></html>

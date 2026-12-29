@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Auto-City Penang</title>
+  <meta name="description" content="A day out in Juru, Penang: 30+ car brands, 50+ places to eat and a river cruise, all outdoors.">
+  <link rel="icon" href="../Graphic/auto-city-logo.svg">
+  <link rel="preload" href="../fonts/CreatoDisplay-Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../css/brand-tokens.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/refine.css">
+  <link rel="stylesheet" href="../css/about.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body class="v3 about">
+
+  <!-- ========================================================================
+       1. Floating Pill Island Navigation (Habitline Framer Reference)
+       Reduced 12px/8px Modern Radii · Dynamic Inward-Closing Scroll Effect
+       ======================================================================== -->
+  <header class="island-header-wrapper" id="islandHeader">
+    <div class="island-header-inner">
+      
+      <!-- Island 1: Left Brand Pill (Compact Logo, Zero Subtags) -->
+      <div class="island-col island-col-left">
+        <a href="../index.html" class="island-pill island-brand-pill" aria-label="Auto-City Home">
+          <img src="../Graphic/AutoCityLogo NEW.svg" alt="Auto-City" class="island-brand-logo">
+        </a>
+      </div>
+
+      <!-- Island 2: Center Navigation Menu Pill (Strict Single Line Row) -->
+      <div class="island-col island-col-center">
+        <nav class="island-pill island-nav-pill" aria-label="Primary Navigation">
+          <ul class="island-nav-list">
+            <li class="island-nav-item"><button type="button" class="island-nav-link" data-megamenu-target="things-to-do" aria-expanded="false" aria-controls="menu-things-to-do">Must Try</button></li>
+            <li class="island-nav-item"><a href="events.html" class="island-nav-link" data-megamenu-target="events" aria-expanded="false" aria-controls="menu-events">What's On</a></li>
+            <li class="island-nav-item"><button type="button" class="island-nav-link" data-megamenu-target="explore" aria-expanded="false" aria-controls="menu-explore">Explore</button></li>
+            <li class="island-nav-item"><a href="about.html" class="island-nav-link" aria-current="page" data-megamenu-target="about-us" aria-expanded="false" aria-controls="menu-about-us">About</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Island 3: Right Action Pill (Squircle Map Icon + Primary CTA) -->
+      <div class="island-col island-col-right">
+        <div class="island-pill island-action-pill">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Auto-City+Juru+Penang" target="_blank" rel="noopener" class="island-squircle-btn" title="Open in Google Maps" aria-label="Open Auto-City in Google Maps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+              <line x1="8" y1="2" x2="8" y2="18"></line>
+              <line x1="16" y1="6" x2="16" y2="22"></line>
+            </svg>
+          </a>
+          <a href="../index.html#mustTry" class="island-cta-btn">
+            <span>Plan Your Visit</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <!-- Mobile/Tablet Toggle Button (40px Squircle) -->
+          <button type="button" class="island-mobile-toggle-btn" id="islandMobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+                <!-- Desktop menu: a short list, the photo follows the link you point at -->
+    <div class="island-megamenu-wrapper" id="islandMegamenu" aria-hidden="true">
+      <div class="island-megamenu-card">
+        <div class="island-megamenu-panel" data-megamenu-panel="things-to-do" id="menu-things-to-do">
+          <div class="menu-side">
+            <ul class="menu-list">
+              <li><button type="button" data-soon><b>Nadi Glamping</b><span>Sleep beside the river</span></button></li>
+              <li><button type="button" data-soon><b>River eco tour</b><span>Two hours by boat on Sungai Juru</span></button></li>
+              <li><button type="button" data-soon><b>Penang Eco Tour</b><span>In among the mangroves</span></button></li>
+              <li><button type="button" data-soon><b>Attractions and food</b><span>Everything to see, do and eat</span></button></li>
+            </ul>
+          </div>
+          <div class="menu-photos" aria-hidden="true">
+            <img src="../assets/images/more-things-to-do/accommodation.webp" alt="" class="on" loading="lazy">
+            <img src="../assets/images/activities/river-cruise.webp" alt="" loading="lazy">
+            <img src="../assets/images/about/day-river.webp" alt="" loading="lazy">
+            <img src="../assets/images/activities/fun-fair.webp" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="island-megamenu-panel" data-megamenu-panel="events" id="menu-events">
+          <div class="menu-side">
+            <ul class="menu-list">
+              <li><a href="events.html#promotions"><b>Promotions</b><span>Codes for dinner, rides and coffee</span></a></li>
+              <li><a href="events.html#gatherings"><b>Upcoming events</b><span>Every week, and festivals through the year</span></a></li>
+              <li><a href="events.html#festivals"><b>Past events</b><span>Big weekends we've held</span></a></li>
+            </ul>
+          </div>
+          <div class="menu-photos" aria-hidden="true">
+            <img src="../assets/images/pillars/pillar-culinary.webp" alt="" class="on" loading="lazy">
+            <img src="../assets/images/events/event-3-food-music.webp" alt="" loading="lazy">
+            <img src="../assets/images/events/event-1-auto-carnival.webp" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="island-megamenu-panel" data-megamenu-panel="explore" id="menu-explore">
+          <div class="menu-side">
+            <ul class="menu-list">
+              <li><button type="button" data-soon><b>Sungai Juru Eco Trail</b><span>Riverpark, wildlife habitat, fisherman village, Bukit Juru and a fifth checkpoint</span></button></li>
+              <li><button type="button" data-soon><b>Wandera</b><span>Free to visit</span></button></li>
+              <li><button type="button" data-soon><b>JIU Creative Park</b><span>Free to visit</span></button></li>
+              <li><button type="button" data-soon><b>Mangrove walk</b><span>A free walk between the trees</span></button></li>
+            </ul>
+          </div>
+          <div class="menu-photos" aria-hidden="true">
+            <img src="../assets/images/about/day-aerial.webp" alt="" class="on" loading="lazy">
+            <img src="../assets/images/corporate/about-heritage.webp" alt="" loading="lazy">
+            <img src="../assets/images/corporate/about-hero.webp" alt="" loading="lazy">
+            <img src="../assets/images/activities/mangrove.webp" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="island-megamenu-panel" data-megamenu-panel="about-us" id="menu-about-us">
+          <div class="menu-side">
+            <ul class="menu-list">
+              <li><a href="about.html"><b>Our story</b><span>How Auto-City came to be</span></a></li>
+              <li><a href="csr.html"><b>Community</b><span>What is coming up, and what we have done</span></a></li>
+              <li><a href="achievements.html"><b>Achievements</b><span>Awards, endorsements and press</span></a></li>
+            </ul>
+            <div class="menu-more"><a href="mailto:info@autocity.com.my"><span>Contact us</span></a><button type="button" data-soon><span>Leasing</span></button><button type="button" data-soon><span>Directory and map</span></button></div>
+          </div>
+          <div class="menu-photos" aria-hidden="true">
+            <img src="../assets/images/corporate/about-hero.webp" alt="" class="on" loading="lazy">
+            <img src="../assets/images/corporate/csr-mangrove.webp" alt="" loading="lazy">
+            <img src="../assets/images/corporate/achievements-gala.webp" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile/Tablet Backdrop Overlay (Habitline framer-d6ma15 blur effect) -->
+  <div class="island-dropdown-overlay" id="islandMobileOverlay" aria-hidden="true"></div>
+
+  <!-- Mobile/Tablet Dropdown Menu Card (Habitline Animated Dropdown) -->
+  <nav class="island-dropdown-card" id="islandMobileCard" aria-label="Menu" aria-hidden="true">
+    <details class="menu-group" name="menu" data-group="things-to-do">
+      <summary>Must Try<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <button type="button" class="island-dropdown-link" data-soon><span>Nadi Glamping</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>River eco tour</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>Penang Eco Tour</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>Attractions and food</span></button>
+    </details>
+    <details class="menu-group" name="menu" data-group="events">
+      <summary>What's On<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <a href="events.html#promotions" class="island-dropdown-link"><span>Promotions</span></a>
+      <a href="events.html#gatherings" class="island-dropdown-link"><span>Upcoming events</span></a>
+      <a href="events.html#festivals" class="island-dropdown-link"><span>Past events</span></a>
+    </details>
+    <details class="menu-group" name="menu" data-group="explore">
+      <summary>Explore<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <button type="button" class="island-dropdown-link" data-soon><span>Sungai Juru Eco Trail</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>Wandera</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>JIU Creative Park</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>Mangrove walk</span></button>
+    </details>
+    <details class="menu-group" name="menu" data-group="about-us" open>
+      <summary>About<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <a href="about.html" class="island-dropdown-link" aria-current="page"><span>Our story</span></a>
+      <a href="csr.html" class="island-dropdown-link"><span>Community</span></a>
+      <a href="achievements.html" class="island-dropdown-link"><span>Achievements</span></a>
+      <button type="button" class="island-dropdown-link" data-soon><span>Leasing</span></button>
+      <button type="button" class="island-dropdown-link" data-soon><span>Directory and map</span></button>
+    </details>
+    <div class="menu-foot"><a href="https://www.google.com/maps/search/?api=1&amp;query=Auto-City+Juru+Penang" target="_blank" rel="noopener">Get directions</a><a href="mailto:info@autocity.com.my">Contact us</a></div>
+  </nav>
+
+  <main id="main">
+    <section class="opening" data-nav="Top">
+      <div class="wrap">
+        <div class="opening-top">
+          <h1>Come for the day,<br>stay for dinner.</h1>
+          <p>Showrooms, restaurants, rides and a river cruise, all outdoors in Juru, Penang.</p>
+        </div>
+        <div class="opening-photos">
+          <img class="photo" src="../assets/images/corporate/about-heritage.webp" alt="Trees and a footbridge over the water by day">
+          <img class="photo" src="../assets/images/corporate/about-hero.webp" alt="The same riverside lit up at dusk, with people walking past">
+        </div>
+        <dl class="numbers">
+          <div><div><dt>car brands</dt><dd>30+</dd></div><img src="../assets/images/about/obj-car.webp" alt=""></div>
+          <div><div><dt>places to eat</dt><dd>50+</dd></div><img src="../assets/images/about/obj-laksa.webp" alt=""></div>
+          <div><div><dt>years in Juru</dt><dd>25</dd></div><img src="../assets/images/about/obj-seedling.webp" alt=""></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="overview" id="overview" aria-label="Overview" data-nav="At a glance">
+      <div class="wrap">
+        <p class="rise">Auto-City is where Penang comes to eat well, look at cars and end the day on the river.</p>
+        <p class="side soft rise" id="leadership">Gary Teoh and Ong Bee Lee founded it. An office tower was planned here first. When that stopped, they made somewhere people would enjoy instead, with showrooms, restaurants and trees.</p>
+      </div>
+    </section>
+
+    <section class="found" id="find" data-nav="What you'll find">
+      <div class="wrap">
+        <h2 class="rise">What you'll find here</h2>
+        <div class="scatter">
+          <figure class="s1 rise"><div class="frame"><img class="photo" src="../assets/images/pillars/pillar-automotive.webp" alt="Car showrooms lit up in the evening" loading="lazy"></div><figcaption><b>Cars</b>Showrooms and service centres next to each other</figcaption></figure>
+          <figure class="s2 rise"><div class="frame"><img class="photo" src="../assets/images/pillars/pillar-culinary.webp" alt="Dinner outdoors under string lights" loading="lazy"></div><figcaption><b>Food</b>Hotpot, coffee and dinner outdoors</figcaption></figure>
+          <figure class="s3 rise"><div class="frame"><img class="photo" src="../assets/images/activities/mangrove.webp" alt="Timber boardwalk through the mangroves" loading="lazy"></div><figcaption><b>The river</b>Mangroves, a boardwalk and a boat</figcaption></figure>
+          <figure class="s4 rise"><div class="frame"><img class="photo" src="../assets/images/about/day-market.webp" alt="A weekend market stall" loading="lazy"></div><figcaption><b>Weekends</b>Markets, shows and car meets</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline" id="timeline" data-nav="How we got here">
+      <div class="wrap tl">
+        <div class="tl-stage">
+          <h2>How we<br>got here</h2>
+          <div class="tl-photos" aria-hidden="true">
+            <img src="../assets/images/about/day-seedling.webp" alt="" class="on">
+            <img src="../assets/images/about/day-mirror.webp" alt="">
+            <img src="../assets/images/about/night-lanterns.webp" alt="">
+            <img src="../assets/images/about/day-compost.webp" alt="">
+            <img src="../assets/images/about/day-river.webp" alt="">
+          </div>
+        </div>
+        <ol>
+          <li><img src="../assets/images/about/day-seedling.webp" alt="A mangrove seedling held in both hands" loading="lazy"><time datetime="1997">1997</time><div><h3>A better idea</h3><p>Plans for an office tower stop in the financial crisis. A place for people to enjoy takes over.</p></div></li>
+          <li><img src="../assets/images/about/day-mirror.webp" alt="The chrome mirror of a classic car" loading="lazy"><time datetime="2003">2003</time><div><h3>Cars move in</h3><p>Showrooms open side by side, close enough to walk between.</p></div></li>
+          <li><img src="../assets/images/about/night-lanterns.webp" alt="Lanterns above an evening crowd" loading="lazy"><time datetime="2007">2007</time><div><h3>Lanterns go up</h3><p>The Penang International Lantern Festival is held here.</p></div></li>
+          <li><img src="../assets/images/about/day-compost.webp" alt="Compost ready for the garden" loading="lazy"><time datetime="2017">2017</time><div><h3>Dinner feeds the garden</h3><p>Food waste becomes compost, and kitchen water is filtered and reused.</p></div></li>
+          <li><img src="../assets/images/about/day-river.webp" alt="Visitors on a boat between the mangroves" loading="lazy"><time datetime="2025">2025</time><div><h3>The river opens</h3><p>Boats start carrying visitors down Sungai Juru.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="purpose" id="vision" aria-label="Vision and mission" data-nav="Vision and mission">
+      <div class="purpose-panel">
+        <div class="purpose-text">
+          <div><h2>Our vision</h2><p>To be the place in northern Malaysia where business and nature do well side by side.</p></div>
+          <div><h2>Our mission</h2><p>To give families a good day out, give our tenants steady customers, and bring life back to Sungai Juru.</p></div>
+        </div>
+        <img src="../assets/images/about/day-aerial.webp" alt="A boat on Sungai Juru seen from above" loading="lazy">
+      </div>
+    </section>
+
+    <!-- SAMPLE: founders' message, to be replaced or removed -->
+    <section class="founders" data-sample="Founders' message" data-nav="Our founders">
+      <div class="wrap">
+        <h2 class="rise">From our<br>founders</h2>
+        <div>
+          <blockquote class="rise">What began as a hard year became our best idea. We are still building a place where people come to celebrate, eat well and look after Penang.</blockquote>
+          <ul>
+            <li class="rise"><h3>Gary Teoh</h3><p>Co-founder and Managing Director</p></li>
+            <li class="rise"><h3>Ong Bee Lee</h3><p>Co-founder and Director</p></li>
+          </ul>
+          <p class="sample rise">Sample message, for the founders to replace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" data-nav="Noticed">
+      <div class="wrap">
+        <div class="rise">
+          <h2>Noticed along the way</h2>
+          <a class="btn-ink" href="achievements.html">See all achievements</a>
+        </div>
+        <ul>
+          <li class="rise"><h3>Endorsed as a tourist destination</h3><p>Penang State Government</p></li>
+          <li class="rise"><h3>Featured for the river cruise</h3><p>The Star, November 2025</p></li>
+          <li class="rise"><h3>Called a nature-friendly place to shop</h3><p>Daily Express</p></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <nav class="pager" aria-label="Previous and next page">
+      <div class="wrap">
+        <a href="../index.html" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Home</a>
+        <a href="csr.html" rel="next">Community<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="ac-footer-section" id="siteFooter" role="contentinfo" aria-label="Auto-City Site Footer">
+    <div class="ac-footer-shell">
+
+      <!-- ── 1. Top Content Grid ── -->
+      <div class="ac-footer-grid">
+
+        <!-- Column 1: Brand, Tagline & Social Handles -->
+        <div class="ac-footer-brand-col">
+          <a href="../index.html" class="ac-footer-logo-link" aria-label="Auto-City Homepage">
+            <img src="../Graphic/AutoCityLogo NEW.svg" alt="Auto-City Logo" class="ac-footer-logo-img" width="187" height="38">
+          </a>
+
+          <p class="ac-footer-tagline">
+            Penang's premier 1-stop automotive, dining, and lifestyle tourism destination on the Juru riverfront.
+          </p>
+
+          <!-- Social links: one solid icon set (Font Awesome Free brands, CC BY 4.0) -->
+          <div class="ac-footer-socials" aria-label="Auto-City on social media">
+            <a href="https://www.facebook.com/AutoCityJuru" target="_blank" rel="noopener noreferrer" class="ac-social-btn" aria-label="Auto-City on Facebook" title="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a>
+            <a href="https://www.instagram.com/juruautocity" target="_blank" rel="noopener noreferrer" class="ac-social-btn" aria-label="Auto-City on Instagram" title="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.900-2.1-184.900 0-35.800 1.700-67.600 9.900-93.900 36.100s-34.400 58-36.200 93.900c-2.100 37-2.100 147.900 0 184.900 1.700 35.900 9.900 67.700 36.200 93.900s58 34.400 93.900 36.200c37 2.100 147.900 2.100 184.900 0 35.900-1.700 67.700-9.900 93.900-36.200 26.200-26.200 34.400-58 36.200-93.900 2.100-37 2.100-147.800 0-184.800zM398.800 388c-7.800 19.600-22.900 34.700-42.600 42.600-29.500 11.700-99.500 9-132.100 9s-102.700 2.600-132.100-9c-19.600-7.800-34.700-22.900-42.600-42.600-11.700-29.500-9-99.500-9-132.100s-2.600-102.700 9-132.100c7.800-19.600 22.900-34.700 42.600-42.600 29.500-11.700 99.500-9 132.100-9s102.700-2.600 132.100 9c19.600 7.800 34.700 22.900 42.600 42.600 11.700 29.500 9 99.500 9 132.100s2.700 102.700-9 132.100z"/></svg></a>
+            <a href="https://www.tiktok.com/@autocitypenang" target="_blank" rel="noopener noreferrer" class="ac-social-btn" aria-label="Auto-City on TikTok" title="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448 209.910a210.060 210.060 0 0 1-122.770-39.250V349.380A162.550 162.550 0 1 1 185 188.310V278.200a74.620 74.620 0 1 0 52.230 71.180V0h88a121.180 121.180 0 0 0 1.860 22.170A122.180 122.180 0 0 0 381 102.390a121.430 121.430 0 0 0 67 20.140z"/></svg></a>
+            <a href="https://www.youtube.com/@autocitypenang" target="_blank" rel="noopener noreferrer" class="ac-social-btn wide" aria-label="Auto-City on YouTube" title="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.650-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.220 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.650 24.787 41.500 48.284 47.821C117.220 448 288 448 288 448s170.780 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.510 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a>
+            <a href="https://x.com/autocitypenang" target="_blank" rel="noopener noreferrer" class="ac-social-btn" aria-label="Auto-City on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com/company/autocitypenang" target="_blank" rel="noopener noreferrer" class="ac-social-btn" aria-label="Auto-City on LinkedIn" title="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.280 448H7.400V148.900h92.880zM53.790 108.100C24.090 108.100 0 83.500 0 53.800a53.790 53.790 0 0 1 107.580 0c0 29.700-24.100 54.300-53.790 54.300zM447.900 448h-92.680V302.400c0-34.700-.7-79.200-48.290-79.200-48.290 0-55.690 37.700-55.690 76.700V448h-92.780V148.900h89.080v40.800h1.300c12.400-23.500 42.690-48.300 87.880-48.300 94 0 111.280 61.900 111.280 142.300V448z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Attractions (Matches Orchid's Product Column) -->
+        <div class="ac-footer-nav-col">
+          <h4 class="ac-footer-heading">Attractions</h4>
+          <ul class="ac-footer-links">
+            <li><a href="../index.html#mustTry" class="ac-footer-link">Lavenda Fun Park</a></li>
+            <li><a href="../index.html#mustTry" class="ac-footer-link">Nadi Glamping Suites</a></li>
+            <li><a href="../index.html#activitiesParallaxSection" class="ac-footer-link">Alpaca &amp; Friends Mini Zoo</a></li>
+            <li><a href="../index.html#activitiesParallaxSection" class="ac-footer-link">Penang River Cruise</a></li>
+            <li><a href="../index.html#events" class="ac-footer-link">Illuminated Fun Fair</a></li>
+            <li><a href="../index.html#activitiesParallaxSection" class="ac-footer-link">Pickleball Arena</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Precincts & Spaces (Matches Orchid's Use Cases Column) -->
+        <div class="ac-footer-nav-col">
+          <h4 class="ac-footer-heading">Precincts &amp; Spaces</h4>
+          <ul class="ac-footer-links">
+            <li><a href="../index.html#automotive" class="ac-footer-link">Automotive 3S/4S Hub</a></li>
+            <li><a href="../index.html#moreThingsToDo" class="ac-footer-link">Concept Hall (800 Pax)</a></li>
+            <li><a href="../index.html#moreThingsToDo" class="ac-footer-link">Hubbiz Office Suites</a></li>
+            <li><a href="../index.html#dining" class="ac-footer-link">Dining &amp; Retail Enclave</a></li>
+            <li><a href="../index.html#appDownload" class="ac-footer-link">Auto-City Mobile App</a></li>
+            <li><a href="../index.html#commercial" class="ac-footer-link">Advertising &amp; Leasing</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Official Endorsements & Accreditations (Matches Orchid's 3x2 Grid) -->
+        <div class="ac-footer-badges-col">
+          <div class="ac-badges-grid" role="region" aria-label="Official Accreditations & Endorsements">
+
+            <!-- Badge 1: Tourism Malaysia (Malaysia Truly Asia) — Wikimedia Commons -->
+            <div class="ac-badge-item" title="Tourism Malaysia — Malaysia Truly Asia (Official Partner)">
+              <img src="../Graphic/badges/malaysia-truly-asia.svg" alt="Tourism Malaysia — Malaysia Truly Asia" class="ac-brand-badge-img" width="115" height="38" loading="lazy">
+            </div>
+
+            <!-- Badge 2: Penang State Government Endorsement — Wikimedia Commons -->
+            <div class="ac-badge-item" title="Penang State Government — Endorsed Tourist Destination">
+              <img src="../Graphic/badges/coat-of-arms-penang.svg" alt="Penang State Government Endorsed Destination" class="ac-brand-badge-img" width="44" height="46" loading="lazy">
+            </div>
+
+            <!-- Badge 3: Penang Global Tourism (PGT) — Official State Bureau (mypenang.gov.my) -->
+            <div class="ac-badge-item" title="Penang Global Tourism (PGT) — Official State Tourism Bureau">
+              <img src="../Graphic/badges/pgt-logo-black.png" alt="Penang Global Tourism (PGT)" class="ac-brand-badge-img" width="88" height="40" loading="lazy">
+            </div>
+
+            <!-- Badge 4: Tripadvisor — Wikimedia Commons -->
+            <div class="ac-badge-item" title="Tripadvisor — Recommended Destination">
+              <img src="../Graphic/badges/tripadvisor-stacked.svg" alt="Tripadvisor Recommended" class="ac-brand-badge-img" width="80" height="42" loading="lazy">
+            </div>
+
+            <!-- Badge 5: Halal Malaysia (JAKIM) — Official Government Portal (halal.gov.my) -->
+            <div class="ac-badge-item" title="Halal Malaysia Official Certification (JAKIM MS 1500)">
+              <img src="../Graphic/badges/halal-malaysia-official.png" alt="Halal Malaysia Certified" class="ac-brand-badge-img" width="44" height="44" loading="lazy">
+            </div>
+
+            <!-- Badge 6: Majlis Bandaraya Seberang Perai (MBSP) — Wikimedia Commons -->
+            <div class="ac-badge-item" title="Majlis Bandaraya Seberang Perai (MBSP) — Municipal Council Endorsement">
+              <img src="../Graphic/badges/mbsp-seberang-perai.png" alt="Majlis Bandaraya Seberang Perai" class="ac-brand-badge-img" width="44" height="44" loading="lazy">
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── 2. Subtle Hairline Divider ── -->
+      <div class="ac-footer-divider" aria-hidden="true"></div>
+
+      <!-- ── 3. Bottom Legal Bar ── -->
+      <div class="ac-footer-bottom">
+        <div class="ac-footer-copyright">
+          &copy; 2026 All Rights Reserved, Auto-City.
+        </div>
+
+        <nav class="ac-footer-legal" aria-label="Legal and Privacy Links">
+          <a href="#terms" class="ac-legal-link">Terms of Service</a>
+          <span class="ac-legal-sep" aria-hidden="true">&bull;</span>
+          <a href="#privacy" class="ac-legal-link">Privacy Policy</a>
+          <span class="ac-legal-sep" aria-hidden="true">&bull;</span>
+          <a href="#cookies" class="ac-legal-link">Cookie Policy</a>
+          <span class="ac-legal-sep" aria-hidden="true">&bull;</span>
+          <a href="#sitemap" class="ac-legal-link">Sitemap</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="../js/section-lines.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/about.js"></script>
+</body>
+</html>

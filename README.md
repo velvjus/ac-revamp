@@ -6,10 +6,11 @@ A high-fidelity front-end revamp and interactive design system for **Auto-City**
 
 | Version | Environment | Local URL | Git Branch / Ref |
 | :--- | :--- | :--- | :--- |
-| **Version 2.0** | Active Development | [http://localhost:5173](http://localhost:5173) | Branch [`v2`](https://github.com/velvjus/ac-revamp/tree/v2) |
+| **Version 3.0** | Active, live site | [http://localhost:5173](http://localhost:5173) | Branch [`v3`](https://github.com/velvjus/ac-revamp/tree/v3) & Tag [`v3.0.0`](https://github.com/velvjus/ac-revamp/releases/tag/v3.0.0) |
+| **Version 2.0** | Snapshot / Reference | Check out the branch to view it | Branch [`v2`](https://github.com/velvjus/ac-revamp/tree/v2) & Tag [`v2.0.0`](https://github.com/velvjus/ac-revamp/releases/tag/v2.0.0) |
 | **Version 1.0** | Snapshot / Reference | [http://localhost:5174](http://localhost:5174) | Branch [`v1-backup`](https://github.com/velvjus/ac-revamp/tree/v1-backup) & Tag [`v1.0.0`](https://github.com/velvjus/ac-revamp/releases/tag/v1.0.0) |
 
-To launch both Version 1 and Version 2 simultaneously with one command:
+To launch both Version 1 and Version 3 simultaneously with one command:
 ```bash
 npm run dev
 # or: npm start
@@ -17,7 +18,8 @@ npm run dev
 
 ## 🌟 Key Portals & Entry Points
 
-- **[Showcase & Review Portal](index.html)**: Central hub previewing all revamped templates, landing pages, and interactive features.
+- **[Homepage](index.html)**: The version 3 homepage.
+- **[Showcase & Review Portal](showcase.html)**: Central hub previewing all revamped templates, landing pages, and interactive features.
 - **[Brand Guidelines & Design System](brand-guidelines.html)**: Living design system containing color palettes, typography scales, components, buttons, and design tokens.
 - **[Research & Strategy Dossier](research.html)**: Market research, competitive analysis, SEO audits, and content frameworks.
 
@@ -25,7 +27,8 @@ npm run dev
 
 ```
 Auto-City/
-├── index.html              # Central showcase & review portal
+├── index.html              # Version 3 homepage
+├── showcase.html           # Central showcase & review portal
 ├── research.html           # Brand & competitor research, market data & audit findings
 ├── brand-guidelines.html   # Living design system (colors, typography, UI components)
 ├── pages/                  # Revamped subpages, flows, and templates

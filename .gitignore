@@ -18,3 +18,9 @@ desktop.ini
 # Temporary files
 *.tmp
 *.temp
+
+# Internal working notes, kept on this computer only
+/docs/
+/prototypes/
+/CONTENT-NEEDED.md
+/GEMINI-REVAMP-PROMPT.md

@@ -101,6 +101,30 @@ The Version 2 homepage (`pages/home.html`) strictly follows this 7-section narra
 
 *Pruned Sections*: "Join in the fun" (social reels), the Habitline quote section, and the Level.ai 4 pillars accordion have been fully retired from the homepage.
 
+### Version 3 refinements (current, replaces the matching notes above)
+- `css/refine.css` loads last on pages with `<body class="v3">` (home and all subpages). It holds the v3 colours and section changes.
+- Colours: white, stone `#ecebe6`, ink `#1b1b19`, soft ink `#5b5953`. Red `#e10021` is only for the logo and "Plan Your Visit". No navy text, light blue backgrounds, decorative gradients or glows (dark shading under text on photos is fine).
+- Headings are Creato Display Medium, left-aligned, in sentence case. No label pills, index numbers, accent-coloured words or 3D tilt.
+- Photos have 16px corners and no frame, border or shadow. Event posters are shown whole at 4:5.
+- Activities (`js/activities-parallax.js`): pinned photo that changes with the scroll. The script must never move the page itself (no snapping). A photo change always finishes on its own. The list on the right jumps to an activity.
+- Brand row: name centred on a darkened photo, blurred edges that fade into stone (the one place blur is used), never pauses on hover.
+- Motion (`js/motion.js`): slow photo parallax and one entrance per section. Native scrolling only; switched off for reduced motion.
+- The app is in development: say "coming soon", never "download". The QR code opens the website.
+- Social icons are one solid set (Font Awesome Free brands).
+- `pages/about.html` uses `css/about.css` and `js/about.js`: opening with numbers, overview, scattered photos, timeline whose photo follows the scroll, vision and mission, recognition, links to CSR and Achievements.
+- About Us, CSR, Achievements and What's On are separate pages, not tabs. The homepage and About Us are approved and set the standard for the rest.
+- `pages/events.html`, `pages/csr.html` and `pages/achievements.html` use `css/about.css` + `css/pages.css` and `js/pages.js`. One simple interaction each: a day picker that starts at today, compost steps that change the photo, press list with photos plus a sideways photo row (no snapping).
+- Story: Auto-City is a place for people to come and enjoy. Never use "swamp". Each page opens with an inviting line; history and facts come from the second section on.
+- Subpage pattern: stone opening with a two-line heading, short text on the right and large photos; white and stone sections in turn; dark panel with one action; one line of previous and next links.
+- Contact address is info@autocity.com.my. Facebook is AutoCityJuru and Instagram is juruautocity (from the client's contact page).
+- Sample content is allowed so the client can see every section. Each sample section has a `data-sample` attribute in the HTML and a quiet "to be confirmed" line (`.sample`). Never name a real person, award body or company as the source of a sample quote or award unless the line says it is a sample. Remove the section if the client has nothing for it.
+- Menu names are fixed by the client: Must Try, What's On, Explore, About. The panels follow the client's sitemap. Must Try: Nadi Glamping, River eco tour, Penang Eco Tour, Attractions and food. What's On: Promotions, Upcoming events, Past events. Explore (free): Sungai Juru Eco Trail, Wandera, JIU Creative Park, Mangrove walk. About: Our story, Community, Achievements, plus Contact us, Leasing, Directory and map. Must Try and Explore get pages of their own later and must not link to homepage sections. Until a page is designed its item is a `<button data-soon>` that says "Page coming soon"; swap it for a link when the page exists. On phones each name opens its own list (`.menu-group`). Panels are a short list on the left; the photo on the right follows the link. `#do-river-cruise`, `#do-fun-fair`, `#do-mini-zoo`, `#do-mangrove` and `#do-pickleball` open the homepage at that activity. `js/main.js` alone runs the menu; do not add an inline copy.
+- Schedules repeat: a weekday, a month, or "1st Saturday". Never a calendar date for something still to come, because nobody will be updating it. The What's On day picker opens at today's weekday by itself.
+- The footer card stays white on a near-black background (`--night`, #0e0e0d).
+- Section selector (`js/section-lines.js`, every page, screens with a mouse from 1025px): rounded, faint grey lines of exactly equal thickness (2px), 14px apart, at the left edge. The current section's line only grows longer and turns dark grey (white over the full-width activity photos) while the last one shrinks back; it is never thicker, black or red; nothing slides between sections. Pointing at a line shows its name only. The lines are away in the hero and the footer. Sizes are set in whole screen pixels by the script so they stay equal on scaled displays. Give a new section `data-nav="Name"` to add it.
+- Homepage hero links: on hover the name gives way to a line icon that draws itself, then moves (wheel turns, ball bounces, bowl steams, car drives, lantern swings).
+- Every panel, photo row and the footer share one width (1328px). Community and Achievements use the small dark panel (`.purpose.small`). Pages end with one line of previous and next links (`.pager`), not photo cards.
+
 ### 6. Prototype-First Principles (Core Mandate)
 - **Scope Restriction**: This codebase is exclusively a visual and interactive front-end prototype.
 - **Do Not Over-Engineer**: Avoid diving deep into back-end architectures, complex mock API layers, or deep business logic abstractions.
